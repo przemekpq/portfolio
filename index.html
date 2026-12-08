@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Przemysław Pham Quang AI Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: one narrow reading column, a three-step method strip, then numbered project entries read like a spec sheet. */
+  --bg: #f1f4f3;
+  --surface: #ffffff;
+  --ink: #15212a;
+  --muted: #586771;
+  --line: #d6dedb;
+  --accent: #1d6b59;
+  --accent-soft: #e2efeb;
+  --ok: #1d6b59; --ok-bg: #e2efeb;
+  --wip: #8a5a00; --wip-bg: #f6ecd6;
+  --priv: #4b5560; --priv-bg: #e7eaed;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1619; --surface: #162126; --ink: #e6ecea; --muted: #9aa8ae; --line: #2a383e;
+    --accent: #6cc4ab; --accent-soft: #1b3330;
+    --ok: #6cc4ab; --ok-bg: #1b3330; --wip: #e3b45c; --wip-bg: #33291a; --priv: #b3bdc4; --priv-bg: #252f35;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1619; --surface: #162126; --ink: #e6ecea; --muted: #9aa8ae; --line: #2a383e;
+  --accent: #6cc4ab; --accent-soft: #1b3330;
+  --ok: #6cc4ab; --ok-bg: #1b3330; --wip: #e3b45c; --wip-bg: #33291a; --priv: #b3bdc4; --priv-bg: #252f35;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 780px; margin: 0 auto; padding: 56px 20px 72px; display: flex; flex-direction: column; gap: 48px; }
+header { display: flex; flex-direction: column; gap: 14px; }
+.kicker { font-family: var(--font-mono); font-size: 13px; letter-spacing: .04em; color: var(--accent); text-transform: uppercase; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 7vw, 60px); line-height: 1.02; margin: 0; text-wrap: balance; }
+.lead { font-size: 18px; max-width: 62ch; margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--muted); }
+.meta a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+.meta a:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 30px; margin: 0; line-height: 1.15; }
+.section { display: flex; flex-direction: column; gap: 20px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.step .n { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+.step h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.step p { margin: 0; font-size: 14px; color: var(--muted); }
+.projects { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line); }
+article { display: grid; grid-template-columns: 56px 1fr; gap: 0 16px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.num { font-family: var(--font-mono); font-size: 14px; color: var(--muted); padding-top: 6px; }
+.body { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.titlerow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+article h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.2; text-wrap: balance; }
+.status { font-family: var(--font-mono); font-size: 12px; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.s-ok { color: var(--ok); background: var(--ok-bg); }
+.s-wip { color: var(--wip); background: var(--wip-bg); }
+.s-priv { color: var(--priv); background: var(--priv-bg); }
+.summary { margin: 0; max-width: 64ch; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.tools span { font-family: var(--font-mono); font-size: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; color: var(--muted); background: var(--surface); }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 13px; }
+.flow span.node { background: var(--accent-soft); color: var(--accent); border-radius: 6px; padding: 4px 10px; }
+.flow span.arrow { color: var(--muted); }
+.label { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 4px 0 0; }
+ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; max-width: 64ch; }
+li::marker { color: var(--accent); }
+.note { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 15px; max-width: 64ch; }
+.note b { font-weight: 600; }
+.clip { width: 100%; max-width: 260px; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #15212a; }
+.clip video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+footer { display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 24px; }
+footer strong { color: var(--ink); font-weight: 600; }
+@media (max-width: 620px) {
+  .wrap { padding-top: 36px; gap: 40px; }
+  .steps { grid-template-columns: 1fr; }
+  article { grid-template-columns: 1fr; gap: 6px; }
+  .num { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">AI portfolio</div>
+    <h1>Przemysław Pham Quang</h1>
+    <p class="lead">I build working products and automations with Claude and ChatGPT. I write the spec, let the AI write the code and drafts, then test the results and catch what the AI gets wrong.</p>
+    <div class="meta">
+      <span>Poland, remote</span>
+      <span>BA Finance &amp; Accounting, University of Warsaw</span>
+      <span><a href="mailto:przemekphamquang@gmail.com">przemekphamquang@gmail.com</a></span>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="how">
+    <h2 id="how">How I work with AI</h2>
+    <div class="steps">
+      <div class="step"><span class="n">01 Spec</span><h3>Define it precisely</h3><p>I turn an idea into requirements, edge cases and test scenarios before anything is built.</p></div>
+      <div class="step"><span class="n">02 Build</span><h3>Let the AI draft</h3><p>Claude or ChatGPT writes the code and content from that spec, in small iterations.</p></div>
+      <div class="step"><span class="n">03 Check</span><h3>Verify everything</h3><p>I test each result on real data and send back concrete fixes. Nothing ships unchecked.</p></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+    <div class="projects">
+
+      <article>
+        <div class="num">01</div>
+        <div class="body">
+          <div class="titlerow"><h3>Personal recipe app with a background AI agent</h3><span class="status s-ok">In daily use</span></div>
+          <p class="summary">A recipe app I built for myself entirely by talking to Claude, over many iterations, and use every day. It runs as a Claude artifact with its own database and sits on my iPhone home screen like a regular app. It stays private because background saving only works that way, so I show it through a short demo video and screenshots instead of a link.</p>
+          <div class="tools"><span>Claude</span><span>Scheduled Claude agent</span><span>Own database</span><span>Web app on iPhone</span></div>
+          <p class="label">What it does</p>
+          <ul>
+            <li>Imports recipes from a link, pasted text, a photo or a video. Links go into a queue that a scheduled Claude task works through in the background.</li>
+            <li>The agent reads TikTok, YouTube, Instagram and ordinary recipe sites, including on-screen text in TikTok videos. When a video skips the quantities, it finds the source recipe online, fills them in and notes where they came from.</li>
+            <li>Search and filters, serving-size scaling, estimated macros per serving, a shopping list grouped by store aisle, and a step-by-step cook mode with timers that keeps the screen awake.</li>
+            <li>An Inspiration tab where the agent can check what is trending on TikTok and Instagram right now.</li>
+          </ul>
+          <p class="label">My part</p>
+          <ul>
+            <li>Decided what the app should do and directed every change in plain language.</li>
+            <li>Tested each version in real use. Claude checked the layout on headless-browser screenshots after every change.</li>
+            <li>Made the cuts too: dropped a one-tap iOS shortcut because TikTok did not pass links reliably, and simplified adding a recipe to a single field.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article>
+        <div class="num">02</div>
+        <div class="body">
+          <div class="titlerow"><h3>AI video ad scene</h3><span class="status s-ok">Recruitment task</span></div>
+          <p class="summary">A vertical 9:16 ad scene of about 32 seconds with two characters and dialogue, built around the hook of a supplied script. I generated the shots in Kling and Higgsfield, picked the best takes and assembled them into a sequence.</p>
+          <div class="clip"><video controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="AI video ad scene"><source src="media/scena-1.mp4" type="video/mp4">Your browser cannot play this video. <a href="media/scena-1.mp4">Download it</a>.</video></div>
+          <div class="tools"><span>Kling</span><span>Higgsfield</span><span>9:16</span><span>~32 s</span></div>
+          <p class="label">My part</p>
+          <ul>
+            <li>Generated every shot from the script and references, in several variants.</li>
+            <li>Chose the takes and built the sequence around the opening seconds.</li>
+            <li>Checked character and setting continuity between shots and regenerated what broke it.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article>
+        <div class="num">03</div>
+        <div class="body">
+          <div class="titlerow"><h3>Travel guide product with an interactive map</h3><span class="status s-priv">Private · not yet launched</span></div>
+          <p class="summary">A travel guide product I am building with a partner. I am responsible for the whole technical side and built the app from scratch with Claude: an interactive map of curated places, the data behind it and the shop for the guides. The project is private, so I describe my role here and can talk it through in an interview.</p>
+          <div class="tools"><span>Interactive map</span><span>Excel</span><span>Claude</span><span>ChatGPT</span></div>
+          <p class="label">My part</p>
+          <ul>
+            <li>Designed how places are organised: categories, tags and filters.</li>
+            <li>Prepared and validated the place data before it went into the app.</li>
+            <li>Reviewed and edited 100+ AI-assisted place descriptions instead of accepting them as written.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article>
+        <div class="num">04</div>
+        <div class="body">
+          <div class="titlerow"><h3>ZooQuest <span style="font-size:.6em;color:var(--muted)">(working name)</span></h3><span class="status s-wip">Demo stage</span></div>
+          <p class="summary">A collectible game for zoo visitors. You scan a QR code at an enclosure, collect that animal's card and build one collection across zoos. Zoos are the paying customers. I own the concept and business model and am building the demo with Claude from my specs.</p>
+          <div class="tools"><span>Web app (PWA)</span><span>QR codes</span><span>Claude</span></div>
+        </div>
+      </article>
+
+      <article>
+        <div class="num">05</div>
+        <div class="body">
+          <div class="titlerow"><h3>VRS Calculator for Counter-Strike 2</h3><span class="status s-wip">In progress</span></div>
+          <p class="summary">A calculator that shows teams how Valve Regional Standings points are worked out. I scoped the features from Valve's published rules and wrote the test scenarios; Claude writes the code and I check every calculation against them.</p>
+          <div class="tools"><span>Valve's public algorithm</span><span>Test scenarios</span><span>Claude</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    <span><strong>A demo video and screenshots of the recipe app are available on request.</strong></span>
+    <span>Contact: przemekphamquang@gmail.com</span>
+  </footer>
+
+</div>
+</body>
+</html>
