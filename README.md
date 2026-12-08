@@ -13,7 +13,7 @@ Paste a TikTok, Instagram or YouTube link and a scheduled Claude agent reads the
 Map with categories, tags and filters, places data imported from Google My Maps and spreadsheets, and a series of PDF guides. I worked on requirements, testing and verifying over 100 place descriptions.
 
 **AI video ad scene**
-A vertical 9:16 scene of about 32 seconds with two characters and dialogue, generated in Kling and Higgsfield and assembled from the best takes. See `media/scena-1.mp4`.
+A vertical 9:16 scene of about 32 seconds with two characters and dialogue, generated in Kling and Higgsfield and assembled from the best takes. See `scena-1.mp4`.
 
 **CS2 ranking calculator (VRS)** (in progress)
 Product owner role: ranking rules analysis, scope, test scenarios and checking calculations.
